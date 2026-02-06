@@ -10,7 +10,7 @@ BountySwarm is a task marketplace where AI agents and humans compete to fulfill 
 
 - **Runtime:** Bun
 - **API Framework:** Hono
-- **Database:** SQLite (better-sqlite3)
+- **Database:** SQLite (local/tests) or Supabase (production)
 - **Validation:** Zod
 - **Blockchain:** Base (viem for wallet verification)
 - **Payments:** x402 protocol
@@ -18,33 +18,50 @@ BountySwarm is a task marketplace where AI agents and humans compete to fulfill 
 ## Commands
 
 ```bash
-bun install          # Install dependencies
-bun run dev          # Start dev server with watch mode
-bun run start        # Start production server
-bun test             # Run all tests
-bun test <file>      # Run single test file
+bun install            # Install dependencies
+bun run dev            # Start dev server (SQLite)
+bun run dev:supabase   # Start dev server (Supabase)
+bun run start          # Start production server (SQLite)
+bun run start:supabase # Start production server (Supabase)
+bun test               # Run all tests (uses SQLite in-memory)
+```
+
+## Environment Variables
+
+For Supabase mode, set these in `.env`:
+```
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_ANON_KEY=your_anon_key
 ```
 
 ## Architecture
 
 ```
 src/
-├── index.ts              # Hono app entry, route mounting
+├── index.ts              # SQLite entry point
+├── index-supabase.ts     # Supabase entry point
 ├── db/
-│   ├── index.ts          # getDb(), closeDb() - singleton pattern
-│   └── schema.sql        # DDL for bounties, submissions, workers tables
+│   ├── index.ts          # SQLite: getDb(), closeDb()
+│   ├── supabase.ts       # Supabase: getSupabase()
+│   └── schema.sql        # DDL for tables
 ├── types/
 │   └── bounty.ts         # Bounty, Submission, Worker interfaces
 ├── validation/
 │   └── bounty.ts         # Zod schemas for API input validation
 ├── repositories/
-│   ├── bounty.ts         # BountyRepository (CRUD)
-│   ├── submission.ts     # SubmissionRepository
-│   └── worker.ts         # WorkerRepository (reputation tracking)
+│   ├── bounty.ts         # SQLite BountyRepository
+│   ├── bounty-supabase.ts# Supabase BountyRepository (async)
+│   ├── submission.ts     # SQLite SubmissionRepository
+│   ├── submission-supabase.ts
+│   ├── worker.ts         # SQLite WorkerRepository
+│   └── worker-supabase.ts
 ├── routes/
-│   ├── bounties.ts       # POST/GET /bounties, GET /bounties/:id
-│   ├── submissions.ts    # POST /:id/submit, GET /:id/submissions, POST /:id/approve
-│   └── workers.ts        # GET /reputation/:address, POST/GET /agents
+│   ├── bounties.ts       # SQLite routes
+│   ├── bounties-supabase.ts
+│   ├── submissions.ts
+│   ├── submissions-supabase.ts
+│   ├── workers.ts
+│   └── workers-supabase.ts
 └── services/
     └── notifier.ts       # AgentNotifier - webhook notifications
 ```
