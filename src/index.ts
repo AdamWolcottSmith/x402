@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { logger } from "hono/logger";
 import bounties from "./routes/bounties";
 import submissions from "./routes/submissions";
+import workers from "./routes/workers";
 
 const app = new Hono();
 
@@ -11,6 +12,7 @@ app.get("/health", (c) => c.json({ status: "ok", service: "bountyswarm" }));
 
 app.route("/bounties", bounties);
 app.route("/bounties", submissions);
+app.route("/", workers);
 
 const port = Number(process.env.PORT) || 3000;
 
