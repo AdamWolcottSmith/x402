@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "bun run --watch src/index.ts",
+    "dev:supabase": "bun run --watch src/index-supabase.ts",
     "start": "bun run src/index.ts",
+    "start:supabase": "bun run src/index-supabase.ts",
     "test": "bun test"
   },
   "devDependencies": {
@@ -17,6 +19,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.19.9",
+    "@supabase/supabase-js": "^2.95.2",
     "better-sqlite3": "^12.6.2",
     "hono": "^4.11.7",
     "nanoid": "^5.1.6",
