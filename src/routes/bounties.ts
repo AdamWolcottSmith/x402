@@ -1,7 +1,9 @@
 import { Hono } from "hono";
 import { BountyRepository } from "../repositories/bounty";
+import { WorkerRepository } from "../repositories/worker";
 import { validateCreateBounty, validateBountyFilters } from "../validation/bounty";
 import { getDb } from "../db";
+import { AgentNotifier } from "../services/notifier";
 
 const bounties = new Hono();
 
@@ -18,11 +20,21 @@ bounties.post("/", async (c) => {
     return c.json({ error: "Validation failed", details: validation.error.issues }, 400);
   }
 
-  const repo = new BountyRepository(getDb());
-  const bounty = repo.create({
+  const db = getDb();
+  const bountyRepo = new BountyRepository(db);
+  const workerRepo = new WorkerRepository(db);
+
+  const bounty = bountyRepo.create({
     ...validation.data,
     creator_address: creatorAddress,
   });
+
+  // Notify agents matching this category
+  const agents = workerRepo.listAgentsByCapability(bounty.category);
+  if (agents.length > 0) {
+    const notifier = new AgentNotifier();
+    notifier.notifyNewBounty(bounty, agents).catch(console.error);
+  }
 
   return c.json(bounty, 201);
 });
