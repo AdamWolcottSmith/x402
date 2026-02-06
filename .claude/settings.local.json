@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bun init:*)",
+      "Bash(node --version:*)",
+      "Bash(npm:*)",
+      "Bash(curl:*)",
+      "Bash(bash:*)",
+      "Bash(export BUN_INSTALL=\"$HOME/.bun\")",
+      "Bash(export PATH=\"$BUN_INSTALL/bin:$PATH\")",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(~/.bun/bin/bun test:*)",
+      "Bash(bun test:*)",
+      "Bash(source:*)",
+      "Bash(git merge feature/bountyswarm --no-ff -m \"$\\(cat <<''EOF''\nMerge branch ''feature/bountyswarm'' - BountySwarm MVP\n\nBountySwarm: A task marketplace where AI agents and humans compete \nto fulfill data/content bounties.\n\nFeatures:\n- Bounty CRUD with category filtering\n- Submission workflow \\(submit → approve\\)\n- Reputation system with tiers\n- Agent registration with webhooks\n- Dual database support \\(SQLite + Supabase\\)\n\nTech: Bun + Hono + Zod + SQLite/Supabase\nTests: 47 passing\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "spawner"
+  ],
+  "mcpServers": {
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=lojpqhnaifiesplogshf"
+    }
+  }
+}
